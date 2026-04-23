@@ -1,0 +1,220 @@
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    width: 250px;
+    transition: width 0.3s ease-in-out;
+}
+
+:root{
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 80px;
+    --content-max-width: 1800px;
+}
+
+#main-content {
+    margin-left: var(--sidebar-width);
+    transition: all 0.3s ease-in-out;
+    padding: 20px;
+    max-width: var(--content-max-width);
+    margin-right: auto; /* push extra space to the right */
+    width: calc(100% - var(--sidebar-width));
+    box-sizing: border-box;
+}
+
+body.sidebar-collapsed #sidebar {
+    width: var(--sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed #main-content {
+    margin-left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+@media (max-width: 1200px) {
+    :root { --content-max-width: 960px; }
+}
+@media (max-width: 992px) {
+    /* On smaller screens the sidebar collapses to top behavior; let main take full width */
+    #main-content {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+.presence-confirm-select {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.25rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.presence-confirm-select.bg-yes {
+    background-color: #198754 !important; /* Bootstrap success green */
+    color: #fff;
+    border-color: #198754;
+}
+
+.presence-confirm-select.bg-no {
+    background-color: #fff;
+    color: #000;
+    border-color: #ddd;
+}
+
+body.sidebar-collapsed #sidebar .nav-link-text {
+    display: none;
+}
+
+body.sidebar-collapsed #sidebar .nav-link i {
+    font-size: 1.5rem;
+    margin-right: 0;
+}
+
+body.sidebar-collapsed #sidebar .nav-item {
+    text-align: center;
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    color: #333;
+}
+.navbar-nav .nav-item .nav-link {
+    color: #ffffff !important; 
+    display: flex;
+    align-items: center;
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+    color: #0d6efd !important; 
+}
+
+.nav-link i {
+    margin-right: 10px;
+    width: 24px;
+    text-align: center;
+}
+
+.nav-link.active {
+    color: #0d6efd;
+    font-weight: 500;
+}
+
+.navbar-brand {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    font-size: 1rem;
+    /* background-color: rgba(0, 0, 0, .25); */
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+    line-height: 1.8;
+}
+
+.navbar .form-control {
+    padding: .75rem 1rem;
+    border-width: 0;
+    border-radius: 0;
+}
+
+/* Calendar styles */
+.calendar {
+    table-layout: fixed;
+}
+.calendar td {
+    height: 120px;
+    vertical-align: top;
+    border: 1px solid #ddd;
+    padding: 4px;
+}
+.calendar .day-number {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #333;
+}
+.calendar .not-month {
+    background-color: #f8f9fa;
+}
+.events {
+    margin-top: 4px;
+}
+.event {
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.submenu-item .nav-link {
+    padding-left: 2.5rem;
+}
+
+.modal-fullscreen-xl {
+    width: 95%;
+    max-width: 1400px;
+}
+
+.status-dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 4px;
+}
+
+.person-cell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+}
+
+.person-name {
+    font-weight: bold;
+}
+
+.person-details {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.person-details .person-group {
+    font-weight: bold;
+    color: #198754;
+}
+
+.person-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.status-dots {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.25rem;
+}
+
+.navbar-logo {
+    height: 30px;
+    width: auto;
+    margin-right: 30px;
+}
+
+#sidebar-toggler i {
+    font-size: 1.5rem;
+}
+
+/* Make sidebar link text visible */
+.nav-link-text {
+    display: inline;
+}
